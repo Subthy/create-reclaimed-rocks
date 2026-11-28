@@ -17,6 +17,7 @@ import net.subthy.reclaimed_rocks.block.ModBlocks;
 import net.subthy.reclaimed_rocks.config.ReclaimedRocksCommonConfigs;
 import net.subthy.reclaimed_rocks.item.ModCreativeModeTabs;
 import net.subthy.reclaimed_rocks.item.ModItems;
+import net.subthy.reclaimed_rocks.worldgen.ModFeatures;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -32,6 +33,7 @@ public class ReclaimedRocksMod {
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModFeatures.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 
@@ -39,7 +41,7 @@ public class ReclaimedRocksMod {
         modEventBus.addListener(this::addCreative);
 
         // STARTUP configs are loaded as soon as they are registered, so the vein sizes are
-        // available to the worldgen bootstrap during data generation.
+        // available before any world generation runs.
         modContainer.registerConfig(ModConfig.Type.STARTUP,ReclaimedRocksCommonConfigs.SPEC, "Reclaimed_Rocks-common.toml");
     }
 

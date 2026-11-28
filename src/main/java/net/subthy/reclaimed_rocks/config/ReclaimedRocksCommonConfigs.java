@@ -15,13 +15,13 @@ public class ReclaimedRocksCommonConfigs {  public static final ForgeConfigSpec.
         BUILDER.push("Configs for Reclaimed Rocks Mod");
 
         DOLOMITE_SIZE = BUILDER.comment("Size of Dolomite vein")
-                .defineInRange("Dolomite Vein Size", 40, 0, 200);
+                .defineInRange("Dolomite Vein Size", 40, 0, 64);
 
         WEATHERED_LIMESTONE_SIZE = BUILDER.comment("Size of Weathered Limestone vein")
-                .defineInRange("Weathered Limestone Vein Size", 40, 0, 200);
+                .defineInRange("Weathered Limestone Vein Size", 40, 0, 64);
 
         GABBRO_SIZE = BUILDER.comment("Size of Gabbro vein")
-                .defineInRange("Gobbro Vein Size", 40, 0, 200);
+                .defineInRange("Gobbro Vein Size", 40, 0, 64);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

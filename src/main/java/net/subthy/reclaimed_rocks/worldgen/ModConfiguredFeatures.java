@@ -19,7 +19,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.subthy.reclaimed_rocks.ReclaimedRocksMod;
 import net.subthy.reclaimed_rocks.block.ModBlocks;
-import net.subthy.reclaimed_rocks.config.ReclaimedRocksCommonConfigs;
 
 import java.util.List;
 
@@ -28,6 +27,10 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> Weathered_Limestone_Key = registerKey("weathered_limestone");
     public static final ResourceKey<ConfiguredFeature<?, ?>> Gabbro_Key = registerKey("gabbro");
 
+
+    // Vein size is read from the config at placement time by ConfigurableOreFeature; this value is only
+    // what gets written to the JSON (the ore configuration codec requires 0-64).
+    private static final int DEFAULT_VEIN_SIZE = 40;
 
     public static void bootstrap(BootstapContext<ConfiguredFeature<?, ?>> context) {
         RuleTest stoneReplaceabeles = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
@@ -39,9 +42,9 @@ public class ModConfiguredFeatures {
         List<OreConfiguration.TargetBlockState> overworldGabbro = List.of(OreConfiguration.target(stoneReplaceabeles,
                 ModBlocks.GABBRO.get().defaultBlockState()));
 
-        register(context, Dolomite_Key, Feature.ORE, new OreConfiguration(overworldDolomite, ReclaimedRocksCommonConfigs.DOLOMITE_SIZE.get()));
-        register(context, Weathered_Limestone_Key, Feature.ORE, new OreConfiguration(overworldWeathered_Limestone, ReclaimedRocksCommonConfigs.WEATHERED_LIMESTONE_SIZE.get()));
-        register(context, Gabbro_Key, Feature.ORE, new OreConfiguration(overworldGabbro, ReclaimedRocksCommonConfigs.GABBRO_SIZE.get()));
+        register(context, Dolomite_Key, ModFeatures.DOLOMITE_ORE.get(), new OreConfiguration(overworldDolomite, DEFAULT_VEIN_SIZE));
+        register(context, Weathered_Limestone_Key, ModFeatures.WEATHERED_LIMESTONE_ORE.get(), new OreConfiguration(overworldWeathered_Limestone, DEFAULT_VEIN_SIZE));
+        register(context, Gabbro_Key, ModFeatures.GABBRO_ORE.get(), new OreConfiguration(overworldGabbro, DEFAULT_VEIN_SIZE));
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {

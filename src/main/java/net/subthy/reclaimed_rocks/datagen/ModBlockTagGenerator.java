@@ -22,6 +22,17 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
     protected void addTags(HolderLookup.Provider pProvider) {
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.DOLOMITE.get(),
+                        ModBlocks.DOLOMITE_LAYERED_STAIRS.get(),
+                        ModBlocks.DOLOMITE_LAYERED_WALL.get(),
+                        ModBlocks.DOLOMITE_PAVED_BRICK_SLAB.get(),
+                        ModBlocks.WEATHERED_LIMESTONE_LAYERED_STAIRS.get(),
+                        ModBlocks.WEATHERED_LIMESTONE_LAYERED_WALL.get(),
+                        ModBlocks.WEATHERED_LIMESTONE_PAVED_BRICK_SLAB.get(),
+                        ModBlocks.WEATHERED_LIMESTONE_POLISHED_STAIRS.get(),
+                        ModBlocks.GABBRO_LAYERED_STAIRS.get(),
+                        ModBlocks.GABBRO_LAYERED_WALL.get(),
+                        ModBlocks.GABBRO_PAVED_BRICK_SLAB.get(),
+                        ModBlocks.GABBRO_POLISHED_STAIRS.get(),
                         ModBlocks.DOLOMITE_BRICKS.get(),
                         ModBlocks.DOLOMITE_SLAB.get(),
                         ModBlocks.DOLOMITE_STAIRS.get(),
@@ -47,7 +58,6 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                         ModBlocks.DOLOMITE_POLISHED_WALL.get(),
                         ModBlocks.DOLOMITE_PAVED_BRICK_WALL.get(),
                         ModBlocks.DOLOMITE_LAYERED_SLAB.get(),
-                        ModBlocks.DOLOMITE_FANCY_BRICK_SLAB.get(),
                         ModBlocks.DOLOMITE_PAVED_BRICKS.get(),
 
                         ModBlocks.WEATHERED_LIMESTONE.get(),
@@ -132,6 +142,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
 
         this.tag(BlockTags.STAIRS)
                 .add(ModBlocks.DOLOMITE_STAIRS.get(),
+                        ModBlocks.DOLOMITE_BRICK_STAIRS.get(),
                         ModBlocks.DOLOMITE_PAVED_BRICK_STAIRS.get(),
                         ModBlocks.DOLOMITE_LAYERED_STAIRS.get(),
                         ModBlocks.DOLOMITE_COBBLESTONE_STAIRS.get(),
@@ -155,6 +166,10 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
 
         this.tag(BlockTags.SLABS)
                 .add(ModBlocks.DOLOMITE_SLAB.get(),
+                        ModBlocks.DOLOMITE_COBBLESTONE_SLAB.get(),
+                        ModBlocks.DOLOMITE_PAVED_BRICK_SLAB.get(),
+                        ModBlocks.WEATHERED_LIMESTONE_PAVED_BRICK_SLAB.get(),
+                        ModBlocks.GABBRO_PAVED_BRICK_SLAB.get(),
                         ModBlocks.DOLOMITE_LAYERED_SLAB.get(),
                         ModBlocks.DOLOMITE_FANCY_BRICK_SLAB.get(),
                         ModBlocks.DOLOMITE_BRICK_SLAB.get(),

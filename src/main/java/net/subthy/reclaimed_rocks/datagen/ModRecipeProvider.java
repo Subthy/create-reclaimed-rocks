@@ -219,7 +219,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         .of(ModBlocks.DOLOMITE_COBBLESTONE.get()).build()))
                 .save(pWriter, "reclaimed_rocks:craftingtable_dolomite_cobblestone_slab");
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DOLOMITE_PAVED_BRICK_SLAB.get(),2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DOLOMITE_FANCY_BRICK_SLAB.get(),2)
                 .pattern("AA")
                 .define('A', ModBlocks.DOLOMITE_FANCY_BRICKS.get())
                 .unlockedBy("has_Dolomite_fancy_bricks", inventoryTrigger(ItemPredicate.Builder.item()
@@ -255,7 +255,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         .of(ModBlocks.GABBRO_COBBLESTONE.get()).build()))
                 .save(pWriter, "reclaimed_rocks:craftingtable_gabbro_cobblestone_slab");
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GABBRO_PAVED_BRICKS.get(),2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GABBRO_FANCY_BRICK_SLAB.get(),2)
                 .pattern("AA")
                 .define('A', ModBlocks.GABBRO_FANCY_BRICKS.get())
                 .unlockedBy("has_gabbro_fancy_bricks", inventoryTrigger(ItemPredicate.Builder.item()
@@ -277,7 +277,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         .of(ModBlocks.WEATHERED_LIMESTONE.get()).build()))
                 .save(pWriter, "reclaimed_rocks:craftingtable_weathered_limestone_slab");
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WEATHERED_LIMESTONE_SLAB.get(),2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WEATHERED_LIMESTONE_LAYERED_SLAB.get(),2)
                 .pattern("AA")
                 .define('A', ModBlocks.WEATHERED_LIMESTONE_LAYERED_BLOCK.get())
                 .unlockedBy("has_weathered_limestone_layered", inventoryTrigger(ItemPredicate.Builder.item()
@@ -291,7 +291,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         .of(ModBlocks.WEATHERED_LIMESTONE_COBBLESTONE.get()).build()))
                 .save(pWriter, "reclaimed_rocks:craftingtable_weathered_limestone_cobblestone_slab");
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WEATHERED_LIMESTONE_PAVED_BRICKS.get(),2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WEATHERED_LIMESTONE_FANCY_BRICK_SLAB.get(),2)
                 .pattern("AA")
                 .define('A', ModBlocks.WEATHERED_LIMESTONE_FANCY_BRICKS.get())
                 .unlockedBy("has_weathered_limestone_fancy_bricks", inventoryTrigger(ItemPredicate.Builder.item()
@@ -622,11 +622,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         of(ModBlocks.DOLOMITE.get()).build()))
                 .save(pWriter);
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(ModBlocks.DOLOMITE.get()), RecipeCategory.MISC, ModBlocks.DOLOMITE_LAYERED_SLAB.get())
-                .unlockedBy("has_dolomite", inventoryTrigger(ItemPredicate.Builder.item().
-                        of(ModBlocks.DOLOMITE.get()).build()))
-                .save(pWriter, "reclaimed_rocks:stonecutter_dolomite_layered_slab");
-
         // LIMESTONE
 
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(ModBlocks.WEATHERED_LIMESTONE.get()), RecipeCategory.MISC, ModBlocks.WEATHERED_LIMESTONE_LAYERED_BLOCK.get())
@@ -764,11 +759,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         of(ModBlocks.WEATHERED_LIMESTONE.get()).build()))
                 .save(pWriter);
 
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(ModBlocks.WEATHERED_LIMESTONE.get()), RecipeCategory.MISC, ModBlocks.WEATHERED_LIMESTONE_LAYERED_SLAB.get())
-                .unlockedBy("has_WEATHERED_LIMESTONE", inventoryTrigger(ItemPredicate.Builder.item().
-                        of(ModBlocks.WEATHERED_LIMESTONE.get()).build()))
-                .save(pWriter, "reclaimed_rocks:stonecutter_weathered_limestone_layered_slab");
-
         // GABBRO
 
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(ModBlocks.GABBRO.get()), RecipeCategory.MISC, ModBlocks.GABBRO_LAYERED_BLOCK.get())
@@ -905,11 +895,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_GABBRO", inventoryTrigger(ItemPredicate.Builder.item().
                         of(ModBlocks.GABBRO.get()).build()))
                 .save(pWriter);
-
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(ModBlocks.GABBRO.get()), RecipeCategory.MISC, ModBlocks.GABBRO_LAYERED_SLAB.get())
-                .unlockedBy("has_GABBRO", inventoryTrigger(ItemPredicate.Builder.item().
-                        of(ModBlocks.GABBRO.get()).build()))
-                .save(pWriter, "reclaimed_rocks:stonecutter_gabbro_layered_slab");
     }
 
 

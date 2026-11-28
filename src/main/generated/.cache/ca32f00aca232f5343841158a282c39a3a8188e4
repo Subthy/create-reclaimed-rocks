@@ -1,0 +1,7 @@
+// 1.21.1	2026-11-28T15:46:02.4712468	Reclaimed Rocks Mod/World Gen
+f2fd2c2502ae7307277a3f76f5d37e28dcb01966 data\reclaimed_rocks\worldgen\placed_feature\dolomite_placed.json
+b60b50cb3023aad26d93515c0c869975653be5c9 data\reclaimed_rocks\worldgen\placed_feature\weathered_limestone_placed.json
+02856800ad04c19380f6a91d397749915ddbd524 data\reclaimed_rocks\worldgen\placed_feature\gabbro_placed.json
+69d1f89c48a657230bc10ca58886adecf7b12fed data\reclaimed_rocks\worldgen\configured_feature\dolomite.json
+2e96141c09699b3c5e7be44ee2875ad2488d43db data\reclaimed_rocks\worldgen\configured_feature\gabbro.json
+4f201213cd642f0246cd41817f436cb7bd4f296d data\reclaimed_rocks\worldgen\configured_feature\weathered_limestone.json

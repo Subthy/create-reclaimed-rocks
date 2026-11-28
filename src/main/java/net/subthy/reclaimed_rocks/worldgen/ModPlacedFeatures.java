@@ -36,7 +36,7 @@ public class ModPlacedFeatures {
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(100))));
     }
 
-    private static ResourceKey<PlacedFeature> registerKey(String name) {
+    public static ResourceKey<PlacedFeature> registerKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(ReclaimedRocksMod.MOD_ID, name));
     }
 

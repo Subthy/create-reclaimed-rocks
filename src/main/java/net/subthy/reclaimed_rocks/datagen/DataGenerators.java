@@ -1,31 +1,35 @@
 package net.subthy.reclaimed_rocks.datagen;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import net.subthy.reclaimed_rocks.ReclaimedRocksMod;
+import net.subthy.reclaimed_rocks.datagen.loot.ModBlockLootTables;
+import net.subthy.reclaimed_rocks.worldgen.ModConfiguredFeatures;
+import net.subthy.reclaimed_rocks.worldgen.ModPlacedFeatures;
 
-import java.util.concurrent.CompletableFuture;
+/** Run with `gradlew runDatagen`; output goes to src/main/generated. */
+public class DataGenerators implements DataGeneratorEntrypoint {
+    @Override
+    public void onInitializeDataGenerator(FabricDataGenerator generator) {
+        FabricDataGenerator.Pack pack = generator.createPack();
 
-@EventBusSubscriber(modid = ReclaimedRocksMod.MOD_ID)
-public class DataGenerators {
-    @SubscribeEvent
-    public static void gatherData(GatherDataEvent event){
-        DataGenerator generator = event.getGenerator();
-        PackOutput packOutput = generator.getPackOutput();
-        ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+        pack.addProvider(ModRecipeProvider::new);
+        pack.addProvider(ModBlockLootTables::new);
+        pack.addProvider(ModBlockTagGenerator::new);
+        pack.addProvider(ModWorldGenProvider::new);
+        pack.addProvider(ModModelProvider::new);
+    }
 
-        generator.addProvider(event.includeServer(), new ModRecipeProvider(packOutput, lookupProvider));
-        generator.addProvider(event.includeServer(), ModLootTableProvider.create(packOutput, lookupProvider));
-        generator.addProvider(event.includeServer(), new ModBlockTagGenerator(packOutput, lookupProvider, existingFileHelper));
-        generator.addProvider(event.includeServer(),new ModWorldGenProvider(packOutput, lookupProvider));
+    @Override
+    public void buildRegistry(RegistrySetBuilder registryBuilder) {
+        registryBuilder.add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap);
+        registryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
+    }
 
-        generator.addProvider(event.includeClient(), new ModItemModelProvider(packOutput, existingFileHelper));
-        generator.addProvider(event.includeClient(), new ModBlockStateProvider(packOutput, existingFileHelper));
+    @Override
+    public String getEffectiveModId() {
+        return ReclaimedRocksMod.MOD_ID;
     }
 }

@@ -33,17 +33,17 @@ public class ModConfiguredFeatures {
         RuleTest stoneReplaceabeles = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
 
         List<OreConfiguration.TargetBlockState> overworldDolomite = List.of(OreConfiguration.target(stoneReplaceabeles,
-                        ModBlocks.DOLOMITE.get().defaultBlockState()));
+                        ModBlocks.DOLOMITE.defaultBlockState()));
         List<OreConfiguration.TargetBlockState> overworldWeathered_Limestone = List.of(OreConfiguration.target(stoneReplaceabeles,
-                ModBlocks.WEATHERED_LIMESTONE.get().defaultBlockState()));
+                ModBlocks.WEATHERED_LIMESTONE.defaultBlockState()));
         List<OreConfiguration.TargetBlockState> overworldGabbro = List.of(OreConfiguration.target(stoneReplaceabeles,
-                ModBlocks.GABBRO.get().defaultBlockState()));
+                ModBlocks.GABBRO.defaultBlockState()));
 
         // The size written here is only a placeholder: ConfigurableOreFeature replaces it with
-        // the value from Reclaimed_Rocks-common.toml every time a vein is placed.
-        register(context, Dolomite_Key, ModFeatures.DOLOMITE_ORE.get(), new OreConfiguration(overworldDolomite, ReclaimedRocksCommonConfigs.DEFAULT_VEIN_SIZE));
-        register(context, Weathered_Limestone_Key, ModFeatures.WEATHERED_LIMESTONE_ORE.get(), new OreConfiguration(overworldWeathered_Limestone, ReclaimedRocksCommonConfigs.DEFAULT_VEIN_SIZE));
-        register(context, Gabbro_Key, ModFeatures.GABBRO_ORE.get(), new OreConfiguration(overworldGabbro, ReclaimedRocksCommonConfigs.DEFAULT_VEIN_SIZE));
+        // the value from config/reclaimed_rocks.properties every time a vein is placed.
+        register(context, Dolomite_Key, ModFeatures.DOLOMITE_ORE, new OreConfiguration(overworldDolomite, ReclaimedRocksCommonConfigs.DEFAULT_VEIN_SIZE));
+        register(context, Weathered_Limestone_Key, ModFeatures.WEATHERED_LIMESTONE_ORE, new OreConfiguration(overworldWeathered_Limestone, ReclaimedRocksCommonConfigs.DEFAULT_VEIN_SIZE));
+        register(context, Gabbro_Key, ModFeatures.GABBRO_ORE, new OreConfiguration(overworldGabbro, ReclaimedRocksCommonConfigs.DEFAULT_VEIN_SIZE));
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
